@@ -1,0 +1,41 @@
+@TaskManagement_HostAddress = https://localhost:7291
+# After Login, paste the token here
+@token = PASTE_TOKEN_HERE
+
+### Signup
+POST {{TaskManagement_HostAddress}}/api/auth/Signup
+Content-Type: application/json
+
+{ "username": "ali", "email": "ali@test.com", "password": "123456" }
+
+### Login (returns the JWT token)
+POST {{TaskManagement_HostAddress}}/api/auth/Login
+Content-Type: application/json
+
+{ "email": "ali@test.com", "password": "123456" }
+
+### Add task (StatusId : 2 Initiated, 3 In Progress, 4 Completed, 5 Cancelled)
+POST {{TaskManagement_HostAddress}}/api/tasks/Add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "First task", "description": "Details", "fromDate": "2026-12-12", "toDate": "2026-12-20", "statusId": 2 }
+
+### Get tasks (filters are optional)
+GET {{TaskManagement_HostAddress}}/api/tasks/GetByCriteria?Title=first&StatusId=2
+Authorization: Bearer {{token}}
+
+### Get task by id
+GET {{TaskManagement_HostAddress}}/api/tasks/GetById/1
+Authorization: Bearer {{token}}
+
+### Update task
+PUT {{TaskManagement_HostAddress}}/api/tasks/Update
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "id": 1, "title": "First task (edited)", "description": "Details", "fromDate": "2026-12-12", "toDate": "2026-12-25", "statusId": 3 }
+
+### Delete task
+DELETE {{TaskManagement_HostAddress}}/api/tasks/Delete/1
+Authorization: Bearer {{token}}
